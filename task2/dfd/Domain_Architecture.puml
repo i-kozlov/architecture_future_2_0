@@ -1,0 +1,92 @@
+@startuml Domain_Architecture
+!theme plain
+
+title Domain Architecture - Data Flow Diagram
+
+actor "Медперсонал" as Medical_Staff
+actor "Бизнес-аналитики" as Analysts
+actor "Пациенты" as Patients
+actor "Внешние партнеры" as Partners
+
+package "Presentation Layer" {
+  [Medical Applications] as MedApps
+  [Business Analytics Portal] as Analytics_Portal
+  [Domain Apps\n(Fintech, Corporate)] as Domain_Apps
+}
+
+package "Integration Layer" {
+  [API Gateway] as API_GW
+  [Integration Platform] as Integration
+}
+
+package "Core Domains" {
+  [Medical Domain] as Medical
+  [Customer Domain] as Customer  
+  [Fintech Domain] as Fintech
+  [Corporate Domain] as Corporate
+}
+
+package "Integration Domain" {
+  [Integration Services] as Int_Services
+}
+
+package "Future Domains (Planned)" {
+  [Pharma Domain] as Pharma
+  [MedEquipment Domain] as MedEquip
+}
+
+package "Data & Analytics Layer" {
+  [Data Lake] as DataLake
+  [Business DWH\n(БЕЗ мед.карт!)] as Business_DWH
+  [Medical Data Stores\n(Изолированно)] as Medical_DB
+  [Operational DBs] as Operational_DB
+}
+
+' User interactions
+Medical_Staff --> MedApps : полный доступ к\nмедицинским данным
+Analysts --> Analytics_Portal : ТОЛЬКО агрегированная\nаналитика БЕЗ мед.карт
+Patients --> Domain_Apps : финтех и корпоративные услуги
+
+' App to Gateway
+MedApps --> API_GW : медицинские API
+Analytics_Portal --> API_GW : аналитические запросы\n(БЕЗ мед.данных)
+Domain_Apps --> API_GW : бизнес API
+
+' Gateway to Domains  
+API_GW --> Medical : медицинские операции
+API_GW --> Customer : клиентские операции
+API_GW --> Fintech : финансовые операции
+API_GW --> Corporate : корпоративные операции
+
+' Domain interactions
+Medical --> Customer : обезличенные\nклиентские данные
+Customer --> Fintech : профили для\nфинансовых услуг
+Fintech --> Customer : финансовые\nпоказатели
+
+' External integrations - KEY FEATURE  
+Partners --> Integration : простая интеграция\nчерез стандартные API
+Integration --> Int_Services : внешние данные
+Int_Services --> Pharma : фарм данные\n(через события)  
+Int_Services --> MedEquip : данные медоборудования\n(через события)
+
+' Data flows
+Medical --> Medical_DB : медицинские карты\nистории болезней\n(ИЗОЛИРОВАННО)
+Medical --> DataLake : обезличенные\nмедицинские события
+Customer --> DataLake : клиентские события
+Fintech --> DataLake : финансовые события
+Corporate --> DataLake : корпоративные события
+
+' Analytics flows - CRITICAL RESTRICTION
+DataLake --> Business_DWH : агрегированные данные\nБЕЗ персональных мед.данных
+Business_DWH --> Analytics_Portal : бизнес-аналитика\nБЕЗ мед.карт
+
+' Operational data
+Customer --> Operational_DB : клиентские данные
+Fintech --> Operational_DB : финансовые данные  
+Corporate --> Operational_DB : корпоративные данные
+
+note right of Medical_DB : Медицинские карты\nи истории болезней\nНЕ попадают в\nBusiness Analytics!
+
+note right of Integration : Ключевая возможность:\nлегкое подключение новых\nбизнесов через события
+
+@enduml

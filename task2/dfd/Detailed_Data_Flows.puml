@@ -1,0 +1,52 @@
+@startuml Detailed_Data_Flows
+!theme plain
+
+title Detailed Data Flows - Медицинские данные vs Бизнес-аналитика
+
+package "Medical Domain" {
+  [Patient Management] as PatientMgmt
+  [Medical Records] as MedRecords  
+  [AI Diagnostics] as AI_Diag
+  [Research Data] as Research
+}
+
+package "Data Processing" {
+  [Anonymization Engine] as Anonymizer
+  [Event Processor] as EventProc
+}
+
+package "Data Storage" {
+  [Medical Data Store\n(Isolated)] as MedicalDB
+  [Data Lake\n(Raw Events)] as DataLake
+  [Business DWH\n(Aggregated Only)] as BusinessDWH
+}
+
+package "Analytics & Presentation" {
+  [Medical Applications\n(Full Access)] as MedicalApps
+  [Business Analytics Portal\n(Restricted Access)] as BusinessPortal
+}
+
+' Medical data flows (ISOLATED)
+PatientMgmt --> MedicalDB : медицинские карты
+MedRecords --> MedicalDB : истории болезней  
+AI_Diag --> MedicalDB : результаты исследований
+Research --> MedicalDB : исследовательские данные
+
+MedicalDB --> MedicalApps : полный доступ\n(только медперсонал)
+
+' Business analytics flows (ANONYMIZED)
+PatientMgmt --> Anonymizer : пациентские события
+MedRecords --> EventProc : медицинские события
+AI_Diag --> EventProc : диагностические события
+
+Anonymizer --> DataLake : обезличенные\nпациентские данные
+EventProc --> DataLake : агрегированные\nмедицинские метрики
+
+DataLake --> BusinessDWH : только статистика:\n• количество пациентов\n• типы процедур\n• загрузка клиник\n• финансовые показатели
+
+BusinessDWH --> BusinessPortal : бизнес-аналитика\nБЕЗ персональных данных
+
+note top of MedicalDB : ИЗОЛИРОВАННО:\nТолько медперсонал\nчерез Medical Apps
+note bottom of BusinessPortal : ОГРАНИЧЕННЫЙ ДОСТУП:\nТолько агрегированная\nстатистика БЕЗ мед.карт
+
+@enduml

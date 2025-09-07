@@ -1,0 +1,22 @@
+@startuml Context_Diagram
+!define RECTANGLE class
+!theme plain
+
+title Data Flow Context Diagram - Будущее 2.0
+
+actor "Медперсонал\n(клиники)" as Medical_Staff
+actor "Бизнес-аналитики\n(все домены)" as Analysts  
+actor "Пациенты" as Patients
+actor "Регуляторы\n(ЦБ, МЗ)" as Regulators
+actor "Внешние партнеры\n(фарм, медоборудование)" as Partners
+
+package "Система Будущее 2.0" as System {
+}
+
+Medical_Staff --> System : медицинские\nоперации
+Analysts --> System : запросы аналитики\n(БЕЗ мед.карт!)
+Patients --> System : получение услуг
+System --> Regulators : регуляторные\nотчеты
+Partners <--> System : простая интеграция\nчерез стандартные API
+
+@enduml
