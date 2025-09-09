@@ -1,0 +1,161 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
+  <diagram name="C4 Container Diagram - Future 2.0 (Corrected)" id="container-diagram-corrected">
+    <mxGraphModel dx="1149" dy="674" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 Container Diagram - Будущее 2.0 (Целевая архитектура)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="327" y="20" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="КРИТИЧЕСКИ ВАЖНО: Бизнес-аналитика НЕ содержит медицинские карты и истории болезней" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=12;fontStyle=1;fontColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="327" y="55" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="medical-staff" value="Медперсонал&#xa;[Person]&#xa;&#xa;Врачи, медсестры.&#xa;Полный доступ к&#xa;медицинским данным" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#08427b;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="80" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="analysts" value="Бизнес-аналитики&#xa;[Person]&#xa;&#xa;Аналитики всех доменов.&#xa;Только агрегированные данные.&#xa;БЕЗ мед.карт!" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#08427b;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="250" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="patients" value="Пациенты&#xa;[Person]&#xa;&#xa;Клиенты медицинских&#xa;и финтех услуг" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#08427b;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="420" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" value="Внешние партнеры&#xa;[External System]&#xa;&#xa;Фарм компании,&#xa;медоборудование.&#xa;Будущие интеграции" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#999999;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="590" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="system-boundary" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;strokeWidth=2;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="240" width="680" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="system-label" value="Система &quot;Будущее 2.0&quot; [Software System]" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="70" y="245" width="300" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="medical-app" value="Medical Applications&lt;br&gt;[Container - Web Apps]&lt;br&gt;Специализированные медицинские интерфейсы.&lt;br&gt;ПОЛНЫЙ доступ к медицинским данным:&lt;br&gt;• Медицинские карты&lt;br&gt;• Истории болезней&lt;br&gt;• Результаты исследований&lt;br&gt;• ИИ-диагностика" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#1168bd;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="90" y="290" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="business-portal" value="Business Analytics Portal&#xa;[Container - Web App]&#xa;&#xa;Витрина данных для самообслуживания.&#xa;ИСКЛЮЧЕНО из доступа:&#xa;• Медицинские карты&#xa;• Истории болезней&#xa;• Результаты мед.исследований&#xa;&#xa;ДОСТУПНО: только агрегированная&#xa;бизнес-аналитика" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="320" y="290" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-apps" value="Domain Apps&#xa;[Container - Web Apps]&#xa;&#xa;Fintech и Corporate интерфейсы.&#xa;• Банковские операции&#xa;• HR и инвентарь&#xa;• Корпоративная отчетность" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#1168bd;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="550" y="290" width="160" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="api-gateway" value="API Gateway&#xa;[Container]&#xa;&#xa;Единая точка входа.&#xa;Маршрутизация по доменам,&#xa;аутентификация" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#6b0085;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="90" y="440" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="integration-platform" value="Integration Platform&#xa;[Container]&#xa;&#xa;Event-driven интеграции.&#xa;Подключение новых бизнесов&#xa;БЕЗ изменения DWH логики" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#6b0085;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="300" y="440" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="medical-domain" value="Medical Domain&lt;br&gt;[Container]&lt;br&gt;Медицинские сервисы:&lt;br&gt;• Patient management&lt;br&gt;• Medical records&lt;br&gt;• AI diagnostics&lt;br&gt;• Research data" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d73502;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="90" y="550" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="business-domains" value="Business Domains&lt;br&gt;[Container]&lt;br&gt;Fintech + Corporate:&lt;br&gt;• Banking services&lt;br&gt;• Credit management&lt;br&gt;• HR services&lt;br&gt;• Inventory" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d73502;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="260" y="550" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="integration-domain" value="Integration Domain&#xa;[Container]&#xa;&#xa;Внешние интеграции:&#xa;• Partner APIs&#xa;• Data transformation&#xa;• Message routing" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d73502;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="430" y="550" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="future-domains" value="Future Domains&#xa;[Container - Planned]&#xa;&#xa;Pharma + MedEquipment.&#xa;Легкая интеграция через&#xa;Integration Platform" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;align=center;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="600" y="560" width="140" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="medical-data" value="Medical Data Stores&#xa;[Container - Databases]&#xa;&#xa;Изолированные медицинские БД:&#xa;• Медицинские карты&#xa;• Истории болезней&#xa;• Результаты исследований&#xa;• Диагностические данные" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#3c9;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="90" y="690" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="business-dwh" value="Business Data Warehouse&lt;br&gt;[Container - Analytics DB]&lt;br&gt;Витрина данных:&lt;br&gt;• Агрегированная бизнес-аналитика&lt;br&gt;• БЕЗ персональных мед.данных&lt;br&gt;• Cross-domain analytics" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="280" y="690" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="operational-data" value="Operational Data Stores&#xa;[Container - Databases]&#xa;&#xa;Доменные операционные БД:&#xa;• Fintech transactions&#xa;• Corporate data&#xa;• Integration staging" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#3c9;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="470" y="690" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="Использует мед.интерфейсы&#xa;[HTTPS]" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="medical-staff" target="medical-app" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="200" y="200" as="sourcePoint" />
+            <mxPoint x="250" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="Self-service аналитика&#xa;[HTTPS]&#xa;БЕЗ мед.карт!" style="endArrow=classic;html=1;fontSize=9;fontColor=#d79b00;fontStyle=1;" parent="1" source="analysts" target="business-portal" edge="1">
+          <mxGeometry x="-0.1649" y="36" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="220" as="sourcePoint" />
+            <mxPoint x="400" y="170" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="Получает услуги&#xa;[HTTPS]" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="patients" target="domain-apps" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="520" y="220" as="sourcePoint" />
+            <mxPoint x="600" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="API calls" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="medical-app" target="api-gateway" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="410" as="sourcePoint" />
+            <mxPoint x="160" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="Analytics queries&#xa;БЕЗ мед.данных" style="endArrow=classic;html=1;fontSize=9;fontColor=#d79b00;fontStyle=1;" parent="1" source="business-portal" target="api-gateway" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="410" as="sourcePoint" />
+            <mxPoint x="250" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="Routes to domains" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="api-gateway" target="medical-domain" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="530" as="sourcePoint" />
+            <mxPoint x="160" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="Business queries" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="api-gateway" target="business-domains" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="250" y="530" as="sourcePoint" />
+            <mxPoint x="300" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="Events для новых бизнесов" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;dashed=1;" parent="1" source="integration-platform" target="future-domains" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="520" as="sourcePoint" />
+            <mxPoint x="620" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" value="Медицинские данные&#xa;(изолированно)" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="medical-domain" target="medical-data" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="660" as="sourcePoint" />
+            <mxPoint x="160" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" value="Агрегированные данные&#xa;БЕЗ персональных мед.данных" style="endArrow=classic;html=1;fontSize=9;fontColor=#d79b00;fontStyle=1;" parent="1" source="business-domains" target="business-dwh" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="330" y="660" as="sourcePoint" />
+            <mxPoint x="360" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" value="Operational data" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;" parent="1" source="integration-domain" target="operational-data" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="500" y="660" as="sourcePoint" />
+            <mxPoint x="530" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge12" value="Интеграция БЕЗ изменения DWH" style="endArrow=classic;html=1;fontSize=9;fontColor=#666666;dashed=1;" parent="1" source="partners" target="integration-platform" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="620" y="220" as="sourcePoint" />
+            <mxPoint x="450" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-title" value="Легенда" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="780" y="290" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-person" value="Person" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#08427b;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="780" y="320" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-webapp" value="Container" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#1168bd;fontColor=#ffffff;align=center;" parent="1" vertex="1">
+          <mxGeometry x="780" y="360" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-restricted" value="БЕЗ мед.данных" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="780" y="400" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-planned" value="Planned" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#000000;align=center;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="780" y="440" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="requirements-box" value="Ключевые требования:&#xa;✓ Витрина данных БЕЗ мед.карт&#xa;✓ Интеграция новых бизнесов&#xa;   БЕЗ изменения DWH&#xa;✓ Self-service аналитика&#xa;✓ Доменная архитектура" style="rounded=1;whiteSpace=wrap;html=1;fontSize=10;fillColor=#fff2cc;strokeColor=#d6b656;align=left;" parent="1" vertex="1">
+          <mxGeometry x="780" y="500" width="150" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

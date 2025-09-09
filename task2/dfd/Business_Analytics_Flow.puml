@@ -1,0 +1,49 @@
+@startuml Business_Analytics_Flow
+!theme plain
+
+title Поток бизнес-аналитики (БЕЗ медицинских карт)
+
+package "All Domains" {
+  [Medical Domain] as Medical
+  [Customer Domain] as Customer
+  [Fintech Domain] as Fintech
+  [Corporate Domain] as Corporate
+}
+
+package "Data Processing" {
+  [Anonymization] as Anon
+  [Aggregation] as Agg
+  [Event Processing] as EventProc
+}
+
+package "Analytics Storage" {
+  database "Data Lake\n(Raw Events)" as DataLake
+  database "Business DWH\n(Aggregated)" as BusinessDWH
+}
+
+package "Business Analytics" {
+  [Self-Service Portal] as Portal
+  [Executive Dashboard] as Dashboard
+  [Operational Reports] as Reports
+}
+
+Medical --> Anon : обезличивание медицинских событий
+Customer --> EventProc : клиентские события
+Fintech --> EventProc : финансовые события
+Corporate --> EventProc : корпоративные события
+
+Anon --> DataLake : обезличенные медицинские метрики
+EventProc --> DataLake : бизнес-события
+
+DataLake --> Agg : агрегация для аналитики
+Agg --> BusinessDWH : только бизнес-метрики
+
+BusinessDWH --> Portal : self-service аналитика
+BusinessDWH --> Dashboard : executive отчеты  
+BusinessDWH --> Reports : операционные отчеты
+
+note right of BusinessDWH : Содержит ТОЛЬКО:\n• Статистику по пациентам\n• Финансовые показатели\n• Операционные метрики\n• Агрегированную аналитику
+
+note bottom of Portal : БЕЗ доступа к:\n• Медицинским картам\n• Историям болезней\n• Персональным данным
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml Medical_Data_Isolation
+!theme plain
+
+title Изоляция медицинских данных
+
+package "Medical Domain" {
+  [Patient Records] as PatientRec
+  [Medical Histories] as MedHist  
+  [Research Results] as Research
+  [AI Diagnostics] as AI
+}
+
+package "Isolated Storage" {
+  database "Medical Database\n(Высокая безопасность)" as MedDB
+}
+
+package "Medical Applications Only" {
+  [Doctor Interface] as DoctorUI
+  [Nurse Interface] as NurseUI
+  [Research Interface] as ResearchUI
+}
+
+PatientRec --> MedDB : медицинские карты
+MedHist --> MedDB : истории болезней
+Research --> MedDB : результаты исследований  
+AI --> MedDB : диагностические данные
+
+MedDB --> DoctorUI : полный доступ
+MedDB --> NurseUI : ограниченный доступ
+MedDB --> ResearchUI : исследовательские данные
+
+note right of MedDB : НИКТО другой не имеет доступа!\nНе Data Portal!\nНе Business Analytics!
+
+@enduml

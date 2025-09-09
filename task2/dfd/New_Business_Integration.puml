@@ -1,0 +1,66 @@
+@startuml New_Business_Integration
+!theme plain
+
+title Интеграция новых бизнесов в модернизированной архитектуре
+
+actor "Фарм компании" as Pharma_External
+actor "Производители медоборудования" as MedEquip_External
+
+package "Integration Platform" {
+  [API Gateway] as API_GW
+  [Message Broker\n(Event Bus)] as MessageBroker
+  [Integration Services] as IntServices
+  [Data Transformation] as DataTransform
+}
+
+package "Modern Core Architecture" {
+  [Modern Data Platform] as Data_Platform
+  [Medical Domain] as Medical
+  [Customer Domain] as Customer
+  [Fintech Domain] as Fintech
+}
+
+package "New Domains (Легко добавляются)" {
+  [Pharma Domain] as Pharma_Domain
+  [MedEquipment Domain] as MedEquip_Domain
+  [Pharma Database] as Pharma_DB
+  [MedEquipment Database] as MedEquip_DB
+}
+
+package "Modern Data Layer" {
+  [Data Lake] as DataLake
+  [Business DWH] as BusinessDWH
+  [Analytics Platform] as Analytics
+}
+
+' External integration
+Pharma_External --> API_GW : лекарственные данные\n(стандартные API)
+MedEquip_External --> API_GW : данные оборудования\n(стандартные API)
+
+' Integration processing
+API_GW --> IntServices : валидация и маршрутизация
+IntServices --> DataTransform : трансформация в\nвнутренние форматы
+DataTransform --> MessageBroker : доменные события
+
+' New domain creation (NO DWH CHANGES!)
+MessageBroker --> Pharma_Domain : фармацевтические события
+MessageBroker --> MedEquip_Domain : события медоборудования
+
+Pharma_Domain --> Pharma_DB : новые фарм данные
+MedEquip_Domain --> MedEquip_DB : новые данные оборудования
+
+' Data integration (AUTOMATIC)
+Pharma_Domain --> DataLake : фарм события для аналитики
+MedEquip_Domain --> DataLake : события оборудования
+DataLake --> BusinessDWH : агрегированные данные
+BusinessDWH --> Analytics : обновленная аналитика\n(автоматически включает новые домены)
+
+' Cross-domain events (if needed)
+MessageBroker --> Medical : события для медицинской интеграции
+MessageBroker --> Customer : события клиентского взаимодействия
+
+note right of Data_Platform : КЛЮЧЕВОЕ ПРЕИМУЩЕСТВО:\nМодернизированная архитектура\nпозволяет легкую интеграцию\nновых доменов
+
+note bottom of MessageBroker : Event-driven архитектура:\n• Слабая связанность\n• Независимое развитие\n• Легкое добавление доменов
+
+@enduml
